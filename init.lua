@@ -279,12 +279,27 @@ require('lazy').setup({
     ---@type Gitsigns.Config
     ---@diagnostic disable-next-line: missing-fields
     opts = {
+      worktrees = {
+        {
+          toplevel = vim.env.HOME,
+          gitdir = vim.env.HOME .. '/.local/share/yadm/repo.git',
+        },
+      },
+      current_line_blame = true,
+      current_line_blame_opts = { delay = 300 },
       signs = {
         add = { text = '+' }, ---@diagnostic disable-line: missing-fields
         change = { text = '~' }, ---@diagnostic disable-line: missing-fields
         delete = { text = '_' }, ---@diagnostic disable-line: missing-fields
         topdelete = { text = '‾' }, ---@diagnostic disable-line: missing-fields
         changedelete = { text = '~' }, ---@diagnostic disable-line: missing-fields
+      },
+      signs_staged = {
+        add = { text = 'S+' }, ---@diagnostic disable-line: missing-fields
+        change = { text = 'S~' }, ---@diagnostic disable-line: missing-fields
+        delete = { text = 'S_' }, ---@diagnostic disable-line: missing-fields
+        topdelete = { text = 'S‾' }, ---@diagnostic disable-line: missing-fields
+        changedelete = { text = 'S~' }, ---@diagnostic disable-line: missing-fields
       },
     },
   },
